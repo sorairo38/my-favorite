@@ -1,10 +1,9 @@
 
 /* =========================
    My Favorite Closet
-   基本デザイン
+   病みかわデザイン
 ========================= */
 
-/* 色の設定 */
 :root {
   --main-color: #e89ab9;
   --sub-color: #f8dce9;
@@ -15,7 +14,6 @@
   --border-color: #f0c9da;
 }
 
-/* ページ全体 */
 * {
   box-sizing: border-box;
 }
@@ -28,55 +26,172 @@ body {
   color: var(--text-color);
 }
 
-/* メイン画面 */
 #app {
   max-width: 1000px;
   margin: 0 auto;
-  padding: 30px 20px;
+  padding: 25px 18px 100px;
 }
 
-/* サイトタイトル */
-h1 {
+/* ヘッダー */
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
   color: var(--accent-color);
-  text-align: center;
-  font-size: 32px;
-  margin-bottom: 8px;
+  font-size: 28px;
+  margin-bottom: 5px;
 }
 
-#app > p {
-  text-align: center;
+.header p {
   color: #a77b91;
-  font-size: 14px;
+  font-size: 13px;
 }
 
-/* メインカード */
-main {
-  background: var(--card-color);
+/* ウェルカムエリア */
+
+.welcome {
+  background: linear-gradient(135deg, #f8dce9, #ead8f5);
   border: 2px solid var(--border-color);
-  border-radius: 20px;
-  padding: 35px 20px;
-  margin-top: 35px;
+  border-radius: 22px;
+  padding: 30px 18px;
   text-align: center;
+  margin-bottom: 28px;
   box-shadow: 0 5px 15px rgba(183, 107, 153, 0.12);
 }
 
+.welcome h2 {
+  color: #a65383;
+  font-size: 23px;
+  margin: 0 0 10px;
+}
+
+.welcome p {
+  margin: 0;
+  font-size: 14px;
+}
+
 /* 見出し */
-h2 {
-  color: var(--main-color);
+
+section > h2 {
+  color: var(--accent-color);
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+/* 集計カード */
+
+.summary {
+  margin-bottom: 30px;
+}
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.summary-card {
+  background: var(--card-color);
+  border: 1px solid var(--border-color);
+  border-radius: 17px;
+  padding: 18px 12px;
+  text-align: center;
+  box-shadow: 0 3px 10px rgba(183, 107, 153, 0.08);
+}
+
+.summary-card p {
+  color: #a77b91;
+  font-size: 13px;
+  margin: 0 0 10px;
+}
+
+.summary-card strong {
+  color: var(--accent-color);
   font-size: 23px;
 }
 
+/* アイテム表示エリア */
+
+.item-section {
+  background: var(--card-color);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  padding: 20px 16px;
+  margin-bottom: 22px;
+  box-shadow: 0 3px 10px rgba(183, 107, 153, 0.07);
+}
+
+.item-section p {
+  font-size: 13px;
+  color: #967b8a;
+}
+
+/* アイテム追加ボタン */
+
+#add-item-button {
+  position: fixed;
+  right: 20px;
+  bottom: 85px;
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 22px;
+  font-size: 14px;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(183, 107, 153, 0.3);
+  cursor: pointer;
+}
+
+/* 下部メニュー */
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: white;
+  border-top: 1px solid var(--border-color);
+  padding: 12px 5px;
+  z-index: 10;
+}
+
+.bottom-nav button {
+  background: none;
+  border: none;
+  color: var(--accent-color);
+  font-size: 11px;
+  padding: 8px 4px;
+  cursor: pointer;
+}
+
 /* スマホ対応 */
+
 @media (max-width: 600px) {
   #app {
-    padding: 20px 14px;
+    padding: 20px 14px 110px;
   }
 
-  h1 {
-    font-size: 25px;
+  .header h1 {
+    font-size: 24px;
   }
 
-  main {
-    padding: 25px 15px;
+  .welcome h2 {
+    font-size: 20px;
+  }
+
+  .summary-card strong {
+    font-size: 21px;
+  }
+
+  #add-item-button {
+    right: 14px;
+    bottom: 80px;
   }
 }
