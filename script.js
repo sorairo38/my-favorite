@@ -252,8 +252,10 @@ function initializeSite() {
   if (filterGenre) {
     filterGenre.addEventListener("input", filterCollection);
   }
-  document.getElementById("item-form")
-    .addEventListener("submit", addItem);
+  const itemForm = document.getElementById("item-form");
+  if (itemForm) {
+    itemForm.addEventListener("submit", addItem);
+  }
 
   document.getElementById("add-item-button")
     .addEventListener("click", () => {
