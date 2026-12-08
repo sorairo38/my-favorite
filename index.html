@@ -9,83 +9,128 @@
 </head>
 <body>
 
-  <div id="app">
+<div id="app">
 
-    <!-- ヘッダー -->
-    <header class="header">
-      <h1>My Favorite Closet ♡</h1>
-      <p>My little collection</p>
-    </header>
+  <header class="header">
+    <h1>My Favorite Closet ♡</h1>
+    <p>My little collection</p>
+  </header>
 
-    <!-- ホーム画面 -->
-    <main id="home-page">
+  <!-- ホーム画面 -->
+  <main id="home-page" class="page">
+    <section class="welcome">
+      <h2>Welcome to My Closet!</h2>
+      <p>お気に入りのアイテムを管理しよう ♡</p>
+    </section>
 
-      <section class="welcome">
-        <h2>Welcome to My Closet!</h2>
-        <p>お気に入りのアイテムを管理しよう ♡</p>
-      </section>
-
-      <!-- コレクションの集計 -->
-      <section class="summary">
-        <h2>My Collection</h2>
-
-        <div class="summary-cards">
-          <div class="summary-card">
-            <p>登録アイテム</p>
-            <strong id="total-items">0</strong>
-          </div>
-
-          <div class="summary-card">
-            <p>購入済み</p>
-            <strong id="purchased-items">0</strong>
-          </div>
-
-          <div class="summary-card">
-            <p>お気に入り</p>
-            <strong id="favorite-items">0</strong>
-          </div>
-
-          <div class="summary-card">
-            <p>購入金額</p>
-            <strong id="total-price">¥0</strong>
-          </div>
+    <section class="summary">
+      <h2>My Collection</h2>
+      <div class="summary-cards">
+        <div class="summary-card">
+          <p>登録アイテム</p>
+          <strong id="total-items">0</strong>
         </div>
-      </section>
-
-      <!-- 最近登録したアイテム -->
-      <section class="item-section">
-        <h2>Recently Added</h2>
-        <p>最近登録したアイテムがここに表示されます。</p>
-        <div id="recent-items">
-          <p>まだアイテムが登録されていません ♡</p>
+        <div class="summary-card">
+          <p>購入済み</p>
+          <strong id="purchased-items">0</strong>
         </div>
-      </section>
-
-      <!-- お気に入り -->
-      <section class="item-section">
-        <h2>My Favorites</h2>
-        <div id="home-favorites">
-          <p>お気に入りの商品がここに表示されます。</p>
+        <div class="summary-card">
+          <p>お気に入り</p>
+          <strong id="favorite-items">0</strong>
         </div>
-      </section>
+        <div class="summary-card">
+          <p>購入金額</p>
+          <strong id="total-price">¥0</strong>
+        </div>
+      </div>
+    </section>
 
-    </main>
+    <section class="item-section">
+      <h2>Recently Added</h2>
+      <div id="recent-items">
+        <p>まだアイテムが登録されていません ♡</p>
+      </div>
+    </section>
 
-    <!-- アイテム追加ボタン -->
-    <button id="add-item-button">＋ アイテムを追加</button>
+    <section class="item-section">
+      <h2>My Favorites</h2>
+      <div id="home-favorites">
+        <p>お気に入りの商品がここに表示されます。</p>
+      </div>
+    </section>
+  </main>
 
-    <!-- 下部メニュー -->
-    <nav class="bottom-nav">
-      <button>Home</button>
-      <button>Collection</button>
-      <button>Favorites</button>
-      <button>Stats</button>
-      <button>More</button>
-    </nav>
+  <!-- アイテム登録画面 -->
+  <main id="register-page" class="page" hidden>
+    <section class="item-section">
+      <h2>New Item ♡</h2>
+      <p>お気に入りのアイテムを登録しよう！</p>
 
-  </div>
+      <form id="item-form">
 
-  <script src="script.js"></script>
+        <label for="item-name">商品名 *</label>
+        <input type="text" id="item-name" required>
+
+        <label for="item-image">商品画像（URL）</label>
+        <input type="url" id="item-image" placeholder="https://example.com/image.jpg">
+
+        <label for="item-price">価格 *</label>
+        <input type="number" id="item-price" min="0" required>
+
+        <label for="item-category">カテゴリー</label>
+        <select id="item-category">
+          <option value="ファッション">ファッション</option>
+          <option value="コスメ">コスメ</option>
+          <option value="ゲーム">ゲーム</option>
+          <option value="本">本</option>
+          <option value="その他">その他</option>
+        </select>
+
+        <label for="item-genre">ジャンル</label>
+        <input type="text" id="item-genre" placeholder="例：トップス、スキンケア、RPG">
+
+        <label for="item-status">購入状況</label>
+        <select id="item-status">
+          <option value="purchased">購入済み</option>
+          <option value="planned">購入予定</option>
+          <option value="considering">検討中</option>
+        </select>
+
+        <label for="item-date">購入日</label>
+        <input type="date" id="item-date">
+
+        <label for="item-url">商品URL</label>
+        <input type="url" id="item-url" placeholder="https://">
+
+        <label for="item-memo">メモ</label>
+        <textarea id="item-memo" rows="4" placeholder="好きなところや気になることなど"></textarea>
+
+        <label class="favorite-label">
+          <input type="checkbox" id="item-favorite">
+          お気に入りに登録する ♡
+        </label>
+
+        <button type="submit" id="save-item-button">
+          アイテムを保存
+        </button>
+
+      </form>
+    </section>
+  </main>
+
+  <!-- 下部メニュー -->
+  <nav class="bottom-nav">
+    <button type="button" data-page="home-page">Home</button>
+    <button type="button" data-page="collection-page">Collection</button>
+    <button type="button" data-page="favorites-page">Favorites</button>
+    <button type="button" data-page="stats-page">Stats</button>
+    <button type="button" data-page="more-page">More</button>
+  </nav>
+
+  <button type="button" id="add-item-button">＋ アイテムを追加</button>
+
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
-
