@@ -134,3 +134,48 @@
 <script src="script.js"></script>
 </body>
 </html>
+<!-- 商品一覧画面 -->
+<main id="collection-page" class="page" hidden>
+
+  <section class="item-section">
+    <h2>My Collection ♡</h2>
+    <p>お気に入りのアイテムをまとめて管理しよう！</p>
+
+    <!-- 商品検索 -->
+    <input
+      type="text"
+      id="search-item"
+      placeholder="商品名で検索..."
+    >
+
+    <!-- カテゴリー -->
+    <select id="filter-category">
+      <option value="">すべてのカテゴリー</option>
+      <option value="ファッション">ファッション</option>
+      <option value="コスメ">コスメ</option>
+      <option value="ゲーム">ゲーム</option>
+      <option value="本">本</option>
+      <option value="その他">その他</option>
+    </select>
+
+    <!-- ジャンル -->
+    <input
+      type="text"
+      id="filter-genre"
+      placeholder="ジャンルで検索..."
+    >
+
+    <!-- 表示切り替え -->
+    <div class="view-buttons">
+      <button type="button" id="card-view">カード表示</button>
+      <button type="button" id="list-view">リスト表示</button>
+    </div>
+
+    <!-- 商品一覧 -->
+    <div id="collection-items">
+      <p>登録した商品がここに表示されます ♡</p>
+    </div>
+
+  </section>
+
+</main>
