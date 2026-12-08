@@ -262,7 +262,7 @@ function initializeSite() {
       showPage("register-page");
     });
   }
-    });
+  
 
   document.querySelectorAll(".bottom-nav button")
     .forEach(button => {
