@@ -159,14 +159,7 @@ function updateCollection() {
     area.innerHTML = "<p>まだ商品が登録されていません ♡</p>";
     return;
   }
-  document.getElementById("search-item")
-    .addEventListener("input", filterCollection);
 
-  document.getElementById("filter-category")
-    .addEventListener("change", filterCollection);
-
-  document.getElementById("filter-genre")
-    .addEventListener("input", filterCollection);
   area.innerHTML = items
     .slice()
     .reverse()
@@ -187,6 +180,49 @@ function updateCollection() {
     })
     .join("");
 }
+
+// 商品検索・絞り込み
+function filterCollection() {
+  const keyword = document.getElementById("search-item").value.toLowerCase();
+  const category = document.getElementById("filter-category").value;
+  const genre = document.getElementById("filter-genre").value.toLowerCase();
+
+  const filteredItems = items.filter(item => {
+    const nameMatch = (item.name || "").toLowerCase().includes(keyword);
+    const categoryMatch = !category || item.category === category;
+    const genreMatch = (item.genre || "").toLowerCase().includes(genre);
+
+    return nameMatch && categoryMatch && genreMatch;
+  });
+
+  const area = document.getElementById("collection-items");
+
+  if (filteredItems.length === 0) {
+    area.innerHTML = "<p>該当する商品がありません ♡</p>";
+    return;
+  }
+
+  area.innerHTML = filteredItems
+    .slice()
+    .reverse()
+    .map(item => {
+      const imageHTML = item.image
+        ? `<img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" onerror="this.outerHTML='<div class=no-image>画像なし</div>'">`
+        : `<div class="no-image">No Image ♡</div>`;
+
+      return `
+        <div class="item-card">
+          ${imageHTML}
+          <p class="item-name">${escapeHTML(item.name)}</p>
+          <p class="item-price">¥${Number(item.price || 0).toLocaleString("ja-JP")}</p>
+          <p class="item-category">${escapeHTML(item.category || "")}</p>
+          <p>${escapeHTML(item.genre || "")}</p>
+        </div>
+      `;
+    })
+    .join("");
+}
+
 // HTMLに文字を安全に表示する
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, character => ({
