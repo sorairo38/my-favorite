@@ -238,14 +238,20 @@ function escapeHTML(value) {
 function initializeSite() {
   loadItems();
   updateHome();
-  document.getElementById("search-item")
-    .addEventListener("input", filterCollection);
+   const searchItem = document.getElementById("search-item");
+  if (searchItem) {
+    searchItem.addEventListener("input", filterCollection);
+  }
 
-  document.getElementById("filter-category")
-    .addEventListener("change", filterCollection);
+  const filterCategory = document.getElementById("filter-category");
+  if (filterCategory) {
+    filterCategory.addEventListener("change", filterCollection);
+  }
 
-  document.getElementById("filter-genre")
-    .addEventListener("input", filterCollection);
+  const filterGenre = document.getElementById("filter-genre");
+  if (filterGenre) {
+    filterGenre.addEventListener("input", filterCollection);
+  }
   document.getElementById("item-form")
     .addEventListener("submit", addItem);
 
