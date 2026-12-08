@@ -10,15 +10,82 @@
 <body>
 
   <div id="app">
-    <h1>My Favorite Closet ♡</h1>
-    <p>My personal collection</p>
 
-    <main>
-      <h2>Welcome to My Closet!</h2>
-      <p>お気に入りのアイテムを管理しよう。</p>
+    <!-- ヘッダー -->
+    <header class="header">
+      <h1>My Favorite Closet ♡</h1>
+      <p>My little collection</p>
+    </header>
+
+    <!-- ホーム画面 -->
+    <main id="home-page">
+
+      <section class="welcome">
+        <h2>Welcome to My Closet!</h2>
+        <p>お気に入りのアイテムを管理しよう ♡</p>
+      </section>
+
+      <!-- コレクションの集計 -->
+      <section class="summary">
+        <h2>My Collection</h2>
+
+        <div class="summary-cards">
+          <div class="summary-card">
+            <p>登録アイテム</p>
+            <strong id="total-items">0</strong>
+          </div>
+
+          <div class="summary-card">
+            <p>購入済み</p>
+            <strong id="purchased-items">0</strong>
+          </div>
+
+          <div class="summary-card">
+            <p>お気に入り</p>
+            <strong id="favorite-items">0</strong>
+          </div>
+
+          <div class="summary-card">
+            <p>購入金額</p>
+            <strong id="total-price">¥0</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- 最近登録したアイテム -->
+      <section class="item-section">
+        <h2>Recently Added</h2>
+        <p>最近登録したアイテムがここに表示されます。</p>
+        <div id="recent-items">
+          <p>まだアイテムが登録されていません ♡</p>
+        </div>
+      </section>
+
+      <!-- お気に入り -->
+      <section class="item-section">
+        <h2>My Favorites</h2>
+        <div id="home-favorites">
+          <p>お気に入りの商品がここに表示されます。</p>
+        </div>
+      </section>
+
     </main>
+
+    <!-- アイテム追加ボタン -->
+    <button id="add-item-button">＋ アイテムを追加</button>
+
+    <!-- 下部メニュー -->
+    <nav class="bottom-nav">
+      <button>Home</button>
+      <button>Collection</button>
+      <button>Favorites</button>
+      <button>Stats</button>
+      <button>More</button>
+    </nav>
+
   </div>
 
   <script src="script.js"></script>
 </body>
 </html>
+
