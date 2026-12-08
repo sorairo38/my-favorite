@@ -159,7 +159,14 @@ function updateCollection() {
     area.innerHTML = "<p>まだ商品が登録されていません ♡</p>";
     return;
   }
+  document.getElementById("search-item")
+    .addEventListener("input", filterCollection);
 
+  document.getElementById("filter-category")
+    .addEventListener("change", filterCollection);
+
+  document.getElementById("filter-genre")
+    .addEventListener("input", filterCollection);
   area.innerHTML = items
     .slice()
     .reverse()
