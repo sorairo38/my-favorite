@@ -256,10 +256,12 @@ function initializeSite() {
   if (itemForm) {
     itemForm.addEventListener("submit", addItem);
   }
-
-  document.getElementById("add-item-button")
-    .addEventListener("click", () => {
+  const addButton = document.getElementById("add-item-button");
+  if (addButton) {
+    addButton.addEventListener("click", () => {
       showPage("register-page");
+    });
+  }
     });
 
   document.querySelectorAll(".bottom-nav button")
