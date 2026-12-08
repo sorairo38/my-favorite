@@ -73,7 +73,7 @@ function addItem(event) {
   alert("アイテムを登録したよ！♡");
 }
 
-// ホーム画面を更新
+
 function updateHome() {
   const purchased = items.filter(
     item => item.status === "purchased"
@@ -84,7 +84,7 @@ function updateHome() {
   );
 
   const totalPrice = purchased.reduce(
-    (total, item) => total + item.price,
+    (total, item) => total + Number(item.price || 0),
     0
   );
 
@@ -100,8 +100,25 @@ function updateHome() {
   document.getElementById("total-price").textContent =
     "¥" + totalPrice.toLocaleString("ja-JP");
 
-  // 最近登録したアイテム
-  const recentArea = document.getElementById("recent-items");
+  // 商品カードを作る
+  function createItemCard(item) {
+    const imageHTML = item.image
+      ? `<img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" onerror="this.style.display='none'">`
+      : `<div class="no-image">No Image ♡</div>`;
+
+    return `
+      <div class="item-card">
+        ${imageHTML}
+        <p class="item-name">${escapeHTML(item.name)}</p>
+        <p class="item-price">¥${Number(item.price || 0).toLocaleString("ja-JP")}</p>
+        <p class="item-category">${escapeHTML(item.category || "")}</p>
+      </div>
+    `;
+  }
+
+  // 最近登録した商品
+  const recentArea =
+    document.getElementById("recent-items");
 
   if (items.length === 0) {
     recentArea.innerHTML =
@@ -111,15 +128,11 @@ function updateHome() {
       .slice()
       .reverse()
       .slice(0, 5)
-      .map(item => `
-        <div class="summary-card">
-          <p>${escapeHTML(item.name)}</p>
-          <strong>¥${item.price.toLocaleString("ja-JP")}</strong>
-        </div>
-      `).join("");
+      .map(createItemCard)
+      .join("");
   }
 
-  // お気に入り
+  // お気に入り商品
   const favoriteArea =
     document.getElementById("home-favorites");
 
@@ -129,12 +142,8 @@ function updateHome() {
   } else {
     favoriteArea.innerHTML = favorites
       .slice(0, 5)
-      .map(item => `
-        <div class="summary-card">
-          <p>♡ ${escapeHTML(item.name)}</p>
-          <strong>¥${item.price.toLocaleString("ja-JP")}</strong>
-        </div>
-      `).join("");
+      .map(createItemCard)
+      .join("");
   }
 }
 
