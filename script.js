@@ -102,9 +102,13 @@ function updateHome() {
 
   // 商品カードを作る
   function createItemCard(item) {
-    const imageHTML = item.image
-      ? `<img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" onerror="this.style.display='none'">`
-      : `<div class="no-image">No Image ♡</div>`;
+  const imageHTML = item.image
+  ? `<img
+      src="${escapeHTML(item.image)}"
+      alt="${escapeHTML(item.name)}"
+      onerror="this.outerHTML='<div class=no-image>画像を読み込めませんでした</div>'"
+    >`
+  : `<div class="no-image">No Image ♡</div>`;
 
     return `
       <div class="item-card">
