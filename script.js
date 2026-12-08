@@ -202,7 +202,14 @@ function escapeHTML(value) {
 function initializeSite() {
   loadItems();
   updateHome();
+  document.getElementById("search-item")
+    .addEventListener("input", filterCollection);
 
+  document.getElementById("filter-category")
+    .addEventListener("change", filterCollection);
+
+  document.getElementById("filter-genre")
+    .addEventListener("input", filterCollection);
   document.getElementById("item-form")
     .addEventListener("submit", addItem);
 
