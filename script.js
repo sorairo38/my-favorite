@@ -41,6 +41,7 @@ function showPage(pageId) {
 
   const addButton = document.getElementById("add-item-button");
   addButton.hidden = pageId === "register-page";
+   if (pageId === "collection-page") updateCollection();
 }
 
 // アイテム登録
@@ -150,7 +151,35 @@ function updateHome() {
       .join("");
   }
 }
+// 商品一覧を表示する
+function updateCollection() {
+  const area = document.getElementById("collection-items");
 
+  if (items.length === 0) {
+    area.innerHTML = "<p>まだ商品が登録されていません ♡</p>";
+    return;
+  }
+
+  area.innerHTML = items
+    .slice()
+    .reverse()
+    .map(item => {
+      const imageHTML = item.image
+        ? `<img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" onerror="this.outerHTML='<div class=no-image>画像なし</div>'">`
+        : `<div class="no-image">No Image ♡</div>`;
+
+      return `
+        <div class="item-card">
+          ${imageHTML}
+          <p class="item-name">${escapeHTML(item.name)}</p>
+          <p class="item-price">¥${Number(item.price || 0).toLocaleString("ja-JP")}</p>
+          <p class="item-category">${escapeHTML(item.category || "")}</p>
+          <p>${escapeHTML(item.genre || "")}</p>
+        </div>
+      `;
+    })
+    .join("");
+}
 // HTMLに文字を安全に表示する
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, character => ({
