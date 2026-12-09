@@ -287,3 +287,34 @@ section > h2 {
 #collection-items .item-price {
   font-size: 12px;
 }
+/* アイテム登録フォームを縦並びにする */
+#item-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* 入力欄を横幅いっぱいにする */
+#item-form input,
+#item-form select,
+#item-form textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 入力項目の余白 */
+#item-form label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* 入力欄の見た目 */
+#item-form input,
+#item-form select,
+#item-form textarea {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #e5b8d0;
+  font-size: 14px;
+}
