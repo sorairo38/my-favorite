@@ -253,10 +253,34 @@ section > h2 {
   color: var(--accent-color);
   font-size: 13px;
 }
-/* 商品一覧の画像サイズ */
+/* 商品一覧を3列にする */
+#collection-items {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* 商品カード */
+#collection-items .item-card {
+  min-width: 0;
+  padding: 6px;
+}
+
+/* 商品画像 */
 #collection-items .item-card img {
   width: 100%;
-  height: 180px;
+  height: 110px;
   object-fit: contain;
-  border-radius: 12px;
+  border-radius: 8px;
+}
+
+/* 商品名 */
+#collection-items .item-name {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* 価格 */
+#collection-items .item-price {
+  font-size: 12px;
 }
