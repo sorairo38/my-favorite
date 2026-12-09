@@ -318,3 +318,16 @@ section > h2 {
   border: 1px solid #e5b8d0;
   font-size: 14px;
 }
+/* お気に入りチェックの位置調整 */
+#item-form input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  vertical-align: middle;
+}
+
+#item-form label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
