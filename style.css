@@ -267,11 +267,15 @@ section > h2 {
 }
 
 /* 商品画像 */
+/* 商品一覧の画像 */
 #collection-items .item-card img {
+  display: block;
   width: 100%;
-  height: 110px;
+  aspect-ratio: 1 / 1;
+  height: auto;
   object-fit: contain;
   border-radius: 8px;
+  background: white;
 }
 
 /* 商品名 */
