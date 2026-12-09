@@ -257,9 +257,8 @@ section > h2 {
 #collection-items {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: 5px;
 }
-
 /* 商品カード */
 #collection-items .item-card {
   min-width: 0;
