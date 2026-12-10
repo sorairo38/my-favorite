@@ -5,13 +5,13 @@
 ========================= */
 
 :root {
-  --main-color: #e89ab9;
-  --sub-color: #f8dce9;
-  --accent-color: #b76b99;
-  --background-color: #fff5fa;
-  --card-color: #ffffff;
-  --text-color: #493541;
-  --border-color: #f0c9da;
+  --main-color: #A9D9EA;
+  --sub-color: #DDF1F8;
+  --accent-color: #639DB8;
+  --background-color: #EAF7FC;
+  --card-color: #FFFFFF;
+  --text-color: #416B82;
+  --border-color: #C5E4EF;
 }
 
 * {
