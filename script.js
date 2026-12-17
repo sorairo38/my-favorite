@@ -252,9 +252,13 @@ function initializeSite() {
   if (searchItem) {
     searchItem.addEventListener("input", filterCollection);
   }
-   const searchButton = document.getElementById("search-button");
+const searchButton = document.getElementById("search-button");
+
 if (searchButton) {
-  searchButton.addEventListener("click", filterCollection);
+  searchButton.addEventListener("click", () => {
+    alert("検索ボタンは反応しているよ！");
+    filterCollection();
+  });
 }
 
   const filterCategory = document.getElementById("filter-category");
