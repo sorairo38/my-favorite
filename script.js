@@ -181,21 +181,29 @@ function updateCollection() {
     .join("");
 }
 
-// 商品検索・絞り込み
+
 function filterCollection() {
-  const keyword = document.getElementById("search-item").value.toLowerCase();
-  const category = document.getElementById("filter-category").value;
-  const genre = document.getElementById("filter-genre").value.toLowerCase();
+  const searchBox = document.getElementById("search-item");
+  const categoryBox = document.getElementById("filter-category");
+  const genreBox = document.getElementById("filter-genre");
+  const area = document.getElementById("collection-items");
+
+  if (!area) return;
+
+  const keyword = (searchBox?.value || "").trim().toLowerCase();
+  const category = categoryBox?.value || "";
+  const genre = (genreBox?.value || "").trim().toLowerCase();
 
   const filteredItems = items.filter(item => {
-    const nameMatch = (item.name || "").toLowerCase().includes(keyword);
+    const name = String(item.name || "").toLowerCase();
+    const itemGenre = String(item.genre || "").trim().toLowerCase();
+
+    const nameMatch = name.includes(keyword);
     const categoryMatch = !category || item.category === category;
-    const genreMatch = (item.genre || "").toLowerCase().includes(genre);
+    const genreMatch = !genre || itemGenre.includes(genre);
 
     return nameMatch && categoryMatch && genreMatch;
   });
-
-  const area = document.getElementById("collection-items");
 
   if (filteredItems.length === 0) {
     area.innerHTML = "<p>該当する商品がありません ♡</p>";
@@ -222,6 +230,7 @@ function filterCollection() {
     })
     .join("");
 }
+
 
 // HTMLに文字を安全に表示する
 function escapeHTML(value) {
