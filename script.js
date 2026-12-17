@@ -41,7 +41,8 @@ function showPage(pageId) {
 
   const addButton = document.getElementById("add-item-button");
   addButton.hidden = pageId === "register-page";
-   if (pageId === "collection-page") updateCollection();
+if (pageId === "collection-page") {
+  filterCollection();
 }
 
 // アイテム登録
