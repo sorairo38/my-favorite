@@ -327,6 +327,116 @@ section > h2 {
   vertical-align: middle;
 }
 
+/* =========================
+   レスポンシブデザイン
+========================= */
+
+/* すべての画面で横幅を調整 */
+img {
+  max-width: 100%;
+}
+
+input,
+select,
+textarea,
+button {
+  max-width: 100%;
+}
+
+/* タブレット */
+@media (min-width: 601px) and (max-width: 900px) {
+  #app {
+    max-width: 850px;
+    padding: 24px 20px 110px;
+  }
+
+  #collection-items {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  #recent-items,
+  #home-favorites {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* スマートフォン */
+@media (max-width: 600px) {
+  #app {
+    width: 100%;
+    padding: 16px 12px 110px;
+  }
+
+  .header h1 {
+    font-size: 22px;
+  }
+
+  .welcome {
+    padding: 24px 12px;
+  }
+
+  .summary-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .summary-card {
+    padding: 14px 6px;
+  }
+
+  .summary-card strong {
+    font-size: 19px;
+  }
+
+  #collection-items,
+  #recent-items,
+  #home-favorites {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  #collection-items .item-card {
+    padding: 6px;
+  }
+
+  .item-section {
+    padding: 16px 12px;
+  }
+
+  #item-form input,
+  #item-form select,
+  #item-form textarea {
+    font-size: 16px;
+  }
+
+  .bottom-nav {
+    padding: 8px 2px;
+  }
+
+  .bottom-nav button {
+    font-size: 10px;
+    padding: 10px 3px;
+  }
+
+  #add-item-button {
+    right: 12px;
+    bottom: 75px;
+    padding: 12px 18px;
+  }
+}
+
+/* 小さいスマートフォン */
+@media (max-width: 360px) {
+  .header h1 {
+    font-size: 19px;
+  }
+
+  .bottom-nav button {
+    font-size: 9px;
+  }
+}
+
 #item-form label:has(input[type="checkbox"]) {
   display: flex;
   align-items: center;
