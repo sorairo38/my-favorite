@@ -44,6 +44,7 @@ function showPage(pageId) {
 if (pageId === "collection-page") {
   filterCollection();
 }
+}
 
 // アイテム登録
 function addItem(event) {
